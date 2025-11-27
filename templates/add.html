@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Přidat poznámku{% endblock %}
+
+{% block styles %}
+<style>
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+}
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 120px;
+    transition: border-color 0.3s ease;
+}
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+.char-counter {
+    text-align: right;
+    color: #999;
+    font-size: 14px;
+    margin-top: 5px;
+}
+.char-counter.warning {
+    color: #e74c3c;
+}
+.error {
+    background: #fee;
+    color: #c33;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #e74c3c;
+}
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.btn-secondary {
+    background: #95a5a6;
+}
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+    
+    <form method="POST" action="{{ url_for('add') }}">
+        <div class="form-group">
+            <label for="content">Tvoje poznámka:</label>
+            <textarea id="content" name="content" maxlength="200" placeholder="Napiš poznámku (max 200 znaků)..." required></textarea>
+            <div class="char-counter" id="charCounter">0 / 200</div>
+        </div>
+        
+        <div class="button-group">
+            <button type="submit" class="btn">💾 Uložit</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">↩️ Zpět</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    const textarea = document.getElementById('content');
+    const charCounter = document.getElementById('charCounter');
+    
+    textarea.addEventListener('input', function() {
+        const length = this.value.length;
+        charCounter.textContent = length + ' / 200';
+        
+        if (length > 180) {
+            charCounter.classList.add('warning');
+        } else {
+            charCounter.classList.remove('warning');
+        }
+    });
+</script>
+{% endblock %}
